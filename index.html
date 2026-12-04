@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Мой план смирения перед Богом — Универсальный календарь и дневник</title>
+  <meta name="description" content="Автономный интерактивный план смирения перед Богом (RU / DE) с универсальным календарём, отметками крестиком и отчётами. Работает в любом браузере и без интернета." />
+  <style>
+    :root {
+      --background: #f7f5f0;
+      --card: #ffffff;
+      --border: #e3ded4;
+      --foreground: #1f2428;
+      --muted-foreground: #5f666d;
+      --placeholder: #9299a0;
+      --primary: #243447;
+      --primary-foreground: #ffffff;
+      --secondary: #eeeae1;
+      --secondary-foreground: #243447;
+      --error: #c0392b;
+      --shadow: 0 8px 24px rgba(24, 32, 42, 0.12);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --background: #131619;
+        --card: #1c2127;
+        --border: #2f3640;
+        --foreground: #f0f2f5;
+        --muted-foreground: #9aa3ad;
+        --placeholder: #6e7782;
+        --primary: #d7c09e;
+        --primary-foreground: #191e24;
+        --secondary: #262d35;
+        --secondary-foreground: #e8ebef;
+        --error: #f06c6c;
+        --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --background: #131619;
+      --card: #1c2127;
+      --border: #2f3640;
+      --foreground: #f0f2f5;
+      --muted-foreground: #9aa3ad;
+      --placeholder: #6e7782;
+      --primary: #d7c09e;
+      --primary-foreground: #191e24;
+      --secondary: #262d35;
+      --secondary-foreground: #e8ebef;
+      --error: #f06c6c;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Liberation Sans", "DejaVu Sans", sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .serif {
+      font-family: Georgia, "Liberation Serif", "DejaVu Serif", "Times New Roman", serif;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 28px 24px 36px; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-foreground);
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 4px 0 0;
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    @media (min-width: 640px) {
+      h1 { font-size: 30px; }
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      cursor: pointer;
+      transition: opacity 140ms ease, background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .btn:hover { background: var(--secondary); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary);
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: transparent;
+    }
+
+    .btn-secondary:hover { opacity: 0.88; }
+
+    .btn-icon {
+      padding: 7px 8px;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      padding: 2px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted-foreground);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    /* Dropdown */
+    .menu-wrap { position: relative; }
+    .dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      width: 245px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      padding: 6px 0;
+      z-index: 40;
+    }
+
+    .dropdown button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 9px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--foreground);
+      display: block;
+    }
+
+    .dropdown button:hover { background: var(--secondary); }
+    .dropdown .danger { color: var(--error); }
+    .dropdown hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 4px 0;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Control Card Sections */
+    .stack-14 { display: flex; flex-direction: column; gap: 14px; }
+    .stack-10 { display: flex; flex-direction: column; gap: 10px; }
+    .stack-6 { display: flex; flex-direction: column; gap: 6px; }
+
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .row-inline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .divider-bottom {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .divider-top {
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    .muted { color: var(--muted-foreground); }
+    .text-xs { font-size: 12px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .nowrap { white-space: nowrap; }
+
+    .input, .select, .textarea {
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 13px;
+      color: var(--foreground);
+      outline: none;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(36, 52, 71, 0.16);
+    }
+
+    .select {
+      font-weight: 600;
+      min-width: 0;
+      flex: 1;
+      max-width: 310px;
+      cursor: pointer;
+    }
+
+    .date-input {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 9px;
+      cursor: pointer;
+    }
+
+    .textarea {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .textarea::placeholder, .input::placeholder {
+      color: var(--placeholder);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--secondary);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width 260ms ease;
+    }
+
+    /* Monthly Calendar */
+    .cal-box {
+      max-width: 340px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-wd {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      padding: 3px 0;
+    }
+
+    .cal-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 2px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      background: var(--background);
+      color: var(--foreground);
+      cursor: pointer;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .cal-cell:hover {
+      background: var(--secondary);
+      border-color: var(--border);
+    }
+
+    .cal-cell.today {
+      background: var(--secondary);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .cal-cell.selected {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+      font-weight: 700;
+    }
+
+    .cal-mark {
+      height: 13px;
+      font-size: 11px;
+      line-height: 13px;
+      color: var(--primary);
+    }
+
+    .cal-cell.selected .cal-mark {
+      color: var(--primary-foreground);
+    }
+
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      padding-top: 4px;
+    }
+
+    /* Intention details */
+    details summary {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 0;
+    }
+
+    details summary:hover { color: var(--foreground); }
+
+    .key-quote {
+      margin: 8px 0;
+      padding: 4px 0 4px 12px;
+      border-left: 2px solid var(--primary);
+      font-style: italic;
+      color: var(--foreground);
+      font-size: 13px;
+    }
+
+    /* Day Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .tabs-bar { flex-wrap: wrap; overflow-x: visible; }
+    }
+
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--foreground);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .tab-btn:hover { background: var(--secondary); }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .tab-btn .sub { color: var(--muted-foreground); }
+    .tab-btn.active .sub { color: var(--primary-foreground); opacity: 0.85; }
+
+    /* Workspace Cards */
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+
+    .day-heading {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.28;
+      font-weight: 700;
+    }
+
+    .verse-block {
+      margin: 0;
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+      padding: 12px 15px;
+      font-style: italic;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .verse-ref {
+      display: block;
+      margin-top: 5px;
+      font-style: normal;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted-foreground);
+    }
+
+    /* Checklist with Cross Marks */
+    .steps-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      transition: background-color 150ms ease;
+    }
+
+    .step-item.done {
+      background: var(--secondary);
+    }
+
+    .cross-box {
+      width: 21px;
+      height: 21px;
+      margin-top: 1px;
+      border-radius: 6px;
+      border: 2px solid var(--muted-foreground);
+      background: var(--card);
+      color: var(--primary-foreground);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+    }
+
+    .cross-box:hover { border-color: var(--primary); }
+    .cross-box:active { transform: scale(0.92); }
+
+    .cross-box.checked {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .cross-svg { width: 13px; height: 13px; }
+    .cross-svg path {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      transition: stroke-dashoffset 180ms ease;
+    }
+    .cross-box.checked .cross-svg path { stroke-dashoffset: 0; }
+
+    .step-text {
+      flex: 1;
+      font-size: 14px;
+      line-height: 1.5;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .step-item.done .step-text {
+      text-decoration: line-through;
+      color: var(--muted-foreground);
+    }
+
+    .remove-step {
+      background: transparent;
+      border: none;
+      color: var(--muted-foreground);
+      cursor: pointer;
+      padding: 2px 5px;
+      font-size: 12px;
+    }
+
+    .remove-step:hover { color: var(--error); }
+
+    .add-step-form {
+      display: flex;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .add-step-form .input { flex: 1; min-width: 0; font-size: 13px; }
+
+    /* Rhythm 3-col Grid */
+    .rhythm-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .rhythm-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .rhythm-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--background);
+      color: var(--muted-foreground);
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .rhythm-btn:hover { color: var(--foreground); }
+
+    .rhythm-btn.checked {
+      background: var(--secondary);
+      border-color: var(--primary);
+      color: var(--foreground);
+    }
+
+    .rhythm-btn.checked .rhythm-label {
+      text-decoration: line-through;
+      opacity: 0.85;
+    }
+
+    .rhythm-box {
+      width: 17px;
+      height: 17px;
+      border-radius: 4px;
+      border: 2px solid var(--muted-foreground);
+      background: var(--card);
+      color: var(--primary-foreground);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rhythm-btn.checked .rhythm-box {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .rhythm-btn.checked .cross-svg path { stroke-dashoffset: 0; }
+
+    /* Prayer & Summary Blocks */
+    .inner-box {
+      padding: 13px 15px;
+      border-radius: 9px;
+      background: var(--background);
+      border: 1px solid var(--border);
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--muted-foreground);
+      margin-bottom: 4px;
+    }
+
+    .summary-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 12px;
+      border-radius: 9px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .summary-row:hover { border-color: var(--primary); }
+
+    .summary-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-foreground);
+      flex-shrink: 0;
+    }
+
+    .summary-badge.done {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .modal-field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-foreground);
+    }
+
+    .modal-field .input { width: 100%; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 70;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--foreground);
+      color: var(--background);
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      padding-top: 6px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #111111 !important; }
+      .card { border-color: #cccccc !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <div id="ui-kicker" class="kicker"></div>
+          <h1 id="ui-main-title" class="serif"></h1>
+        </div>
+
+        <div class="toolbar no-print">
+          <div class="lang-group" role="group" aria-label="Язык / Sprache">
+            <button id="lang-ru" type="button" data-lang="ru" class="lang-btn">RU</button>
+            <button id="lang-de" type="button" data-lang="de" class="lang-btn">DE</button>
+          </div>
+
+          <button id="btn-theme" type="button" class="btn btn-icon" title="Тема / Design">◐</button>
+
+          <button id="btn-new-week" type="button" class="btn btn-primary">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M8 3v10M3 8h10" />
+            </svg>
+            <span id="ui-new-week-label"></span>
+          </button>
+
+          <div class="menu-wrap">
+            <button id="btn-menu" type="button" class="btn btn-icon" aria-label="Меню / Menü" aria-expanded="false">
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                <circle cx="4" cy="10" r="1.7" />
+                <circle cx="10" cy="10" r="1.7" />
+                <circle cx="16" cy="10" r="1.7" />
+              </svg>
+            </button>
+            <div id="dropdown-menu" class="dropdown hidden">
+              <button id="menu-edit-week" type="button"></button>
+              <button id="menu-export-md" type="button"></button>
+              <button id="menu-export-json" type="button"></button>
+              <button id="menu-import-json" type="button"></button>
+              <button id="menu-print" type="button"></button>
+              <hr />
+              <button id="menu-delete-week" type="button" class="danger"></button>
+            </div>
+            <input id="input-import-file" type="file" accept="application/json,.json" class="hidden" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Universal Calendar + Week & Progress Card -->
+      <section class="card stack-14">
+        <div class="row-between divider-bottom no-print">
+          <div class="row-inline">
+            <label id="ui-jump-date-label" for="universal-date-input" class="text-xs muted" style="font-weight:600;"></label>
+            <input id="universal-date-input" type="date" class="input date-input" />
+            <button id="btn-today" type="button" class="btn btn-secondary"></button>
+            <button id="btn-toggle-calendar" type="button" class="btn" aria-expanded="false">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="12" height="11" rx="2" />
+                <path d="M5 1.5v3M11 1.5v3M2 6.5h12" />
+              </svg>
+              <span id="ui-calendar-btn-label"></span>
+            </button>
+          </div>
+          <div class="row-inline" style="gap:5px;">
+            <button id="btn-prev-week" type="button" class="btn btn-icon">‹</button>
+            <button id="btn-next-week" type="button" class="btn btn-icon">›</button>
+          </div>
+        </div>
+
+        <!-- Expandable Monthly Calendar -->
+        <div id="calendar-panel" class="divider-bottom no-print hidden">
+          <div class="cal-box">
+            <div class="row-between">
+              <button id="cal-prev-month" type="button" class="btn btn-icon">←</button>
+              <div id="cal-month-title" class="text-xs" style="font-weight:700;"></div>
+              <button id="cal-next-month" type="button" class="btn btn-icon">→</button>
+            </div>
+            <div id="cal-weekdays" class="cal-grid"></div>
+            <div id="cal-days-grid" class="cal-grid"></div>
+            <div id="cal-legend" class="cal-legend"></div>
+          </div>
+        </div>
+
+        <div class="row-between">
+          <div class="row-inline" style="flex:1; min-width:210px;">
+            <label id="ui-week-label" for="week-select" class="text-xs muted" style="font-weight:600;"></label>
+            <select id="week-select" class="select"></select>
+          </div>
+          <div class="row-inline text-xs muted" style="gap:14px;">
+            <span id="week-dates-label"></span>
+            <span id="save-indicator" class="tabular"></span>
+          </div>
+        </div>
+
+        <div class="stack-6">
+          <div class="row-between text-xs">
+            <span class="muted">
+              <span id="ui-steps-done-label"></span> <strong id="stat-steps" class="tabular" style="color:var(--foreground);">0 / 21</strong>
+              <span style="margin:0 6px; opacity:0.4;">·</span>
+              <span id="ui-reports-label"></span> <strong id="stat-reports" class="tabular" style="color:var(--foreground);">0 / 7</strong>
+            </span>
+            <strong id="stat-percent" class="tabular">0%</strong>
+          </div>
+          <div class="progress-track">
+            <div id="progress-bar" class="progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div id="carryover-banner" class="divider-top text-xs hidden" style="display:flex; gap:8px; align-items:flex-start;">
+          <strong id="ui-focus-label" style="color:var(--primary); flex-shrink:0;"></strong>
+          <span id="carryover-text"></span>
+        </div>
+
+        <details class="divider-top">
+          <summary id="ui-intention-summary"></summary>
+          <div style="margin-top:8px;" class="text-xs muted">
+            <blockquote id="ui-key-verse" class="serif key-quote"></blockquote>
+            <p id="ui-intention-text" style="margin:6px 0 0;"></p>
+          </div>
+        </details>
+      </section>
+    </header>
+
+    <nav aria-label="Дни недели / Wochentage" class="no-print">
+      <div id="day-tabs" class="tabs-bar"></div>
+    </nav>
+
+    <main id="workspace"></main>
+
+    <footer id="ui-footer"></footer>
+  </div>
+
+  <!-- Modal -->
+  <div id="week-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="row-between">
+        <h2 id="modal-title" class="serif" style="margin:0; font-size:19px;"></h2>
+        <button id="modal-close" type="button" class="btn btn-icon" aria-label="Close">✕</button>
+      </div>
+      <form id="week-form" class="stack-14">
+        <div class="modal-field">
+          <label id="ui-modal-name-label" for="input-week-name"></label>
+          <input id="input-week-name" type="text" required class="input" />
+        </div>
+        <div class="modal-field">
+          <label id="ui-modal-start-label" for="input-week-start"></label>
+          <input id="input-week-start" type="date" required class="input" />
+        </div>
+        <div class="modal-field">
+          <label id="ui-modal-focus-label" for="input-week-focus"></label>
+          <input id="input-week-focus" type="text" class="input" />
+          <span id="carryover-hint" class="text-xs muted hidden"></span>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:4px;">
+          <button id="modal-cancel" type="button" class="btn btn-secondary"></button>
+          <button id="modal-submit" type="submit" class="btn btn-primary"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "humility_plan_weeks_v1";
+
+      const I18N = {
+        ru: {
+          docTitle: "Мой план смирения перед Богом — Универсальный календарь и дневник",
+          kicker: "Духовная практика · от первого лица",
+          mainTitle: "Мой план смирения перед Богом",
+          newWeekBtn: "Новая неделя",
+          themeTitle: "Переключить светлую / тёмную тему",
+          jumpDateLabel: "Выбрать дату:",
+          todayBtn: "Сегодня",
+          calendarBtn: "Календарь",
+          prevWeekTitle: "Предыдущая неделя",
+          nextWeekTitle: "Следующая неделя",
+          calLegendDone: "✕ — все шаги выполнены",
+          calLegendProgress: "• — есть отметки или отчёт",
+          weekLabel: "Неделя:",
+          defaultWeekPrefix: "Неделя",
+          stepsDoneLabel: "Выполнено шагов:",
+          reportsLabel: "Отчётов:",
+          focusLabel: "Фокус недели:",
+          saved: "Сохранено",
+          saving: "Сохранение...",
+          savedAt: (t) => `Сохранено в ${t}`,
+          sessionOnly: "Память сессии (экспортируйте JSON)",
+          intentionSummary: "Моё намерение и ключевой стих (2 Пар. 7:14)",
+          keyVerse: "«И смирится народ Мой, который именуется именем Моим, и будут молиться, и взыщут лица Моего, и обратятся от худых путей своих, то Я услышу с неба и прощу грехи их и исцелю землю их». — 2 Пар. 7:14",
+          intentionText: "Библейское смирение — это не самоуничижение и не слабость, а трезвое признание реальности: Бог — Господь, а я нуждаюсь в Его милости. На этой неделе я учусь снимать себя с центра, честно приходить к Богу, слушаться Его Слова и в доверии служить людям.",
+          menuEditWeek: "Переименовать / даты недели",
+          menuExportMd: "Скачать отчёт недели (.txt)",
+          menuExportJson: "Сохранить резервную копию (.json)",
+          menuImportJson: "Загрузить копию (.json)",
+          menuPrint: "Распечатать страницу",
+          menuDeleteWeek: "Удалить текущую неделю",
+          tabSummary: "Итоги",
+          allDoneTooltip: "Все шаги отмечены крестиком",
+          dayPrefix: "День",
+          stanceLabel: "Моя установка:",
+          stepsHeading: "Мои практические шаги",
+          markedLabel: "Отмечено:",
+          toggleAria: "Отметить крестиком выполнение шага",
+          removeStepTitle: "Удалить свой шаг",
+          customStepPlaceholder: "Добавить свой личный шаг на этот день...",
+          addBtn: "+ Добавить",
+          rhythmHeading: "Ежедневный ритм:",
+          prayerHeading: "Моя молитва дня",
+          eveningReportHeading: "Вечерний отчёт и проверка сердца",
+          eveningReportPlaceholder: "Напишу честно от первого лица: что получилось, где поймал гордость, за что благодарю Бога сегодня...",
+          toSummaryBtn: "Перейти к итогам недели →",
+          summaryHeading: (name) => `Итоги: ${name}`,
+          summarySub: (range, done, total, pct) => `${range} · Выполнено ${done} из ${total} шагов (${pct}%)`,
+          noReportYet: "Вечерний отчёт пока не заполнен",
+          weeklyReportHeading: "Мой честный отчёт перед Богом",
+          weeklyReportIntro: "Смирение не заканчивается на седьмой день — запишу главные уроки этой недели.",
+          closingPrayerHeading: "Моя итоговая молитва недели",
+          closingPrayerText: "«Господи, благодарю Тебя за эту неделю. Прости меня там, где я всё ещё держался за гордость, спешку и самооправдание. Сохрани во мне дух кротости, послушания Твоему Слову и благодарного доверия. Пусть не я, но Ты будешь в центре моей жизни каждый день. Аминь».",
+          backToDay7Btn: "← Вернуться к Дню 7",
+          startNextWeekBtn: "+ Начать следующую неделю",
+          footerText: "«Бог гордым противится, а смиренным дает благодать» (Иак. 4:6) · Работает полностью автономно в любом браузере",
+          modalCreateTitle: "Добавить новую неделю",
+          modalEditTitle: "Изменить текущую неделю",
+          modalCreateSubmit: "Создать неделю",
+          modalEditSubmit: "Сохранить изменения",
+          modalCancel: "Отмена",
+          modalNameLabel: "Название недели",
+          modalNamePlaceholder: "Например: Неделя 2",
+          modalStartLabel: "Дата начала (дни недели подставятся автоматически)",
+          modalFocusLabel: "Личный фокус или привычка на эту неделю (необязательно)",
+          modalFocusPlaceholder: "Например: благодарить перед каждым делом",
+          carryoverHint: "Подставлено из пункта 4 итогов прошлой недели — можно изменить.",
+          toastStepAdded: "Шаг добавлен",
+          toastTxtSaved: "Отчёт недели сохранён (.txt)",
+          toastJsonSaved: "Резервная копия сохранена (.json)",
+          toastImportOk: (n) => `Загружено недель: ${n}`,
+          toastImportErr: "Не удалось прочитать файл копии",
+          toastCannotDeleteOnly: "Нельзя удалить единственную неделю",
+          confirmDelete: (name) => `Удалить «${name}» со всеми отметками и отчётами?`,
+          toastWeekDeleted: "Неделя удалена",
+          toastWeekCreated: (name) => `Создана «${name}»`,
+          toastWeekUpdated: "Изменения сохранены",
+          months: ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"],
+          monthsFull: ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"],
+          weekdaysShort: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
+          weekdaysFull: ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"],
+          formatDayDate: (d, m) => `${d} ${m}`,
+          exportTitle: (name) => `МОЙ ПЛАН СМИРЕНИЯ ПЕРЕД БОГОМ — ${name.toUpperCase()}`,
+          exportDates: "Даты:",
+          exportProgress: "Прогресс:",
+          exportFocus: "Фокус недели:",
+          exportVerse: "Стих:",
+          exportEvening: "Вечерний отчёт:",
+          exportSummaryHeader: "=== ИТОГИ НЕДЕЛИ ===",
+          exportEmpty: "(не заполнено)",
+          rhythm: [
+            { key: "morning", label: "Утро: отдал день Богу" },
+            { key: "pause", label: "День: пауза перед реакцией" },
+            { key: "evening", label: "Вечер: проверил сердце" }
+          ],
+          weeklyPrompts: [
+            { key: "gratitude", label: "1. За что я особенно благодарю Бога по итогам этой недели?", placeholder: "Запишу конкретные ответы, поддержку, мир в сердце и дары Бога..." },
+            { key: "hardest", label: "2. Какой из семи шагов дался мне труднее всего и что это показало о моём сердце?", placeholder: "Честно назову, где проявлялись гордость, нетерпение или самооправдание..." },
+            { key: "fruit", label: "3. Где я увидел конкретный плод смирения?", placeholder: "Примирение, сдержанное слово, послушание, освобождение от тревоги..." },
+            { key: "habit", label: "4. Какую одну привычку смирения я беру в следующую неделю как постоянную?", placeholder: "Эта строка автоматически предложится как фокус при создании новой недели..." },
+            { key: "notes", label: "5. Свободные заметки и молитвенные нужды недели", placeholder: "Любые мысли, отрывки из Писания или люди, за которых я молюсь..." }
+          ],
+          days: [
+            {
+              id: "d1", dayNum: 1, badge: "Молитва",
+              title: "Искренняя молитва и признание зависимости",
+              verse: "«Бог гордым противится, а смиренным дает благодать… Смиритесь пред Господом, и вознесет вас».",
+              ref: "Иак. 4:6, 10",
+              stance: "Сегодня я отказываюсь от иллюзии, что справляюсь со своей жизнью сам. Моя молитва — это не список указаний Богу, а честное признание: я нуждаюсь в Нём больше, чем в успехе своих планов.",
+              steps: [
+                "Утром, прежде чем открыть телефон и погрузиться в дела, я посвящаю 10 минут тихой молитве: сначала благодарю Бога, затем прошу Его направить мой день.",
+                "Перед тремя важными делами или разговорами я делаю короткую паузу и спрашиваю внутри: «Господи, чего Ты хочешь от меня в этой ситуации?»",
+                "Вместо того чтобы пытаться всё решить только своей силой, я сознательно отдаю Богу одну конкретную задачу, которая вызывает у меня напряжение."
+              ],
+              prayer: "«Господи, я признаю, что без Тебя не могу ничего по-настоящему доброго. Возьми мои планы на сегодня в Свои руки и веди меня».",
+              eveningQuestion: "В каких моментах сегодня я действовал так, будто Бог мне не нужен, а где действительно доверился Ему?"
+            },
+            {
+              id: "d2", dayNum: 2, badge: "Честность",
+              title: "Покаяние без самооправдания",
+              verse: "«Жертва Богу — дух сокрушенный; сердца сокрушенного и смиренного Ты не презришь, Боже».",
+              ref: "Пс. 50:19 · Лк. 18:13",
+              stance: "Сегодня я перестаю притворяться, защищаться и перекладывать вину на обстоятельства или людей. Я выбираю честность мытаря: не сравнивать себя с другими, а принести Богу правду о себе и принять Его прощение.",
+              steps: [
+                "Я выделяю 10 минут тишины и прошу Бога показать мне один грех, привычку или скрытый мотив, который я обычно оправдываю («я просто устал», «они сами начали»).",
+                "В молитве я называю эту проблему прямо, без смягчений и «но», прошу у Бога прощения и намечаю один конкретный шаг для исправления.",
+                "Если сегодня я ошибусь в слове или поступке, я не стану выкручиваться, а признаю это спокойно и честно."
+              ],
+              prayer: "«Боже, будь милостив ко мне, грешнику. Испытай сердце моё, очисти меня от самообмана и направь на путь истинный».",
+              eveningQuestion: "Заметил ли я сегодня желание оправдать себя? Что именно Бог помог мне увидеть честно?"
+            },
+            {
+              id: "d3", dayNum: 3, badge: "Послушание",
+              title: "Послушание Слову Божьему, когда неудобно",
+              verse: "«А вот на кого Я призрю: на смиренного и сокрушенного духом и на трепещущего пред словом Моим».",
+              ref: "Ис. 66:2 · Флп. 2:8",
+              stance: "Моё смирение проверяется не тем, как красиво я соглашаюсь с Писанием в мыслях, а тем, готов ли я послушаться Бога, когда Его Слово противоречит моим эмоциям, удобству или личной выгоде.",
+              steps: [
+                "Я внимательно читаю отрывок из Писания (например, Флп. 2:1–11 или Мф. 5–7) и задаю себе вопрос: «Не что мне здесь нравится, а что я должен исполнить сегодня?»",
+                "Я выбираю одно конкретное, но неудобное решение в духе послушания (сдержать резкое слово, выполнить отложенное обещание, поступить честно в мелочи).",
+                "Когда мои чувства тянут меня в противоположную сторону, я сознательно ставлю авторитет Божьего Слова выше своего сиюминутного желания."
+              ],
+              prayer: "«Господи Иисусе, Ты смирил Себя в послушании Отцу. Дай мне сердце, которое слышит Твоё Слово и исполняет его даже тогда, когда мне трудно».",
+              eveningQuestion: "В чём сегодня я подчинился Слову Божьему вопреки своему удобству, а где всё ещё держался за своё?"
+            },
+            {
+              id: "d4", dayNum: 4, badge: "Доверие",
+              title: "Отказ от ропота и доверие Божьему времени",
+              verse: "«Итак смиритесь под крепкую руку Божию, да вознесет вас в свое время. Все заботы ваши возложите на Него, ибо Он печется о вас».",
+              ref: "1 Пет. 5:6–7",
+              stance: "Ропот и тревожный контроль — это попытка диктовать Богу, как и когда должна складываться моя жизнь. Сегодня я учусь принимать обстоятельства без озлобления, оставаясь верным в том, что зависит от меня.",
+              steps: [
+                "Я объявляю «день без жалоб»: каждый раз, когда захочется поворчать на погоду, задержки, усталость или срыв планов, я останавливаюсь и превращаю жалобу в короткую молитву.",
+                "Я выписываю 2–3 тревоги, которые не могу контролировать, и в молитве символически передаю их в Божьи руки.",
+                "Вместо нетерпения в нерешённом вопросе я сосредоточиваюсь на том, чтобы добросовестно и спокойно сделать свои сегодняшние обязанности."
+              ],
+              prayer: "«Отец, я доверяю Твоему времени и Твоей заботе. Снимаю с себя ношу контроля и спокойно делаю то, что Ты доверил мне сегодня».",
+              eveningQuestion: "Где сегодня мне удалось отпустить тревогу и не поддаться ропоту? Какую заботу я всё ещё пытаюсь удержать сам?"
+            },
+            {
+              id: "d5", dayNum: 5, badge: "Служение",
+              title: "Смирение в отношениях с людьми",
+              verse: "«Ничего не делайте по любопрению или по тщеславию, но по смиренномудрию почитайте один другого высшим себя».",
+              ref: "Флп. 2:3 · Мих. 6:8",
+              stance: "Моё смирение перед Богом всегда проверяется тем, как я обращаюсь с людьми рядом. Сегодня я выбираю служить, а не самоутверждаться, слушать, а не перебивать, прощать, а не копить обиду.",
+              steps: [
+                "Я совершаю хотя бы одно доброе, незаметное служение для близкого, коллеги или знакомого — так, чтобы не ждать похвалы и не рассказывать об этом.",
+                "Если я получаю замечание или критику, я не вспыхиваю и не защищаюсь сразу, а спокойно выслушиваю и ищу в этом зерно правды.",
+                "Я вспоминаю человека, перед которым я неправ или на которого держу обиду: если нужно — прошу прощения; если обижен — молюсь за него и отпускаю горечь."
+              ],
+              prayer: "«Господи, научи меня любить людей без гордости и соперничества. Помоги мне прощать так же щедро, как Ты простил меня».",
+              eveningQuestion: "Старался ли я сегодня доказать свою правоту и значимость, или мне удалось послужить кому-то с искренним уважением?"
+            },
+            {
+              id: "d6", dayNum: 6, badge: "Благодарность",
+              title: "Благодарность вместо чувства «мне должны»",
+              verse: "«Что ты имеешь, чего бы не получил? А если получил, что хвалишься, как будто не получил?»",
+              ref: "1 Кор. 4:7",
+              stance: "Гордость шепчет, что я «заслужил» всё хорошее и мне все должны. Смирение видит, что сама жизнь, дыхание, способности, близкие и каждый день — это незаслуженный дар Божий.",
+              steps: [
+                "Я записываю не менее 10 конкретных вещей, за которые благодарен Богу прямо сейчас — от больших благословений до самых простых повседневных мелочей.",
+                "Я замечаю и пресекаю мысли сравнения («почему у других лучше / легче»), заменяя их искренней благодарностью за свой путь и радостью за успехи других.",
+                "Я лично благодарю хотя бы двух людей за их труд, поддержку или присутствие в моей жизни — без спешки и формальности."
+              ],
+              prayer: "«Благодарю Тебя, Господи, за всё, что я имею. Исцели моё сердце от зависти и претензий и наполни его благодарной радостью».",
+              eveningQuestion: "Как изменилось состояние моего сердца, когда я переключил внимание с того, чего мне не хватает, на дары Бога?"
+            },
+            {
+              id: "d7", dayNum: 7, badge: "Пост и тишина",
+              title: "Пост, тишина и поиск лица Божьего",
+              verse: "«Я смирял постом душу мою, и молитва моя возвращалась в недро моё».",
+              ref: "Пс. 34:13 · Езд. 8:21 · 2 Пар. 7:14",
+              stance: "Добровольное воздержание напоминает мне, что не хлебом единым жив человек, и помогает убрать лишний шум, чтобы всем сердцем сосредоточиться на Самом Боге.",
+              steps: [
+                "Я выбираю посильную форму поста (например, пропуск одного-двух приёмов пищи — с заботой о здоровье — или полный отказ от соцсетей, новостей и развлечений на день).",
+                "Освободившееся время я посвящаю не спешке, а поклонению Богу, чтению Писания и спокойной молитве — не только за себя, но и за близких и церковь.",
+                "Вечером я подвожу честные итоги всей недели перед Богом на вкладке «Итоги»."
+              ],
+              prayer: "«Господи, Ты — мой главный Источник и радость. Пусть в тишине этого дня моё сердце обновится в любви и верности Тебе».",
+              eveningQuestion: "Что открылось мне о Боге и о самом себе, когда я замедлился и убрал привычный шум?"
+            }
+          ]
+        },
+
+        de: {
+          docTitle: "Mein Wochenplan der Demut vor Gott — Universeller Kalender & Tagebuch",
+          kicker: "Geistliche Praxis · in der Ich-Form",
+          mainTitle: "Mein Wochenplan der Demut vor Gott",
+          newWeekBtn: "Neue Woche",
+          themeTitle: "Helles / dunkles Design umschalten",
+          jumpDateLabel: "Datum wählen:",
+          todayBtn: "Heute",
+          calendarBtn: "Kalender",
+          prevWeekTitle: "Vorherige Woche",
+          nextWeekTitle: "Nächste Woche",
+          calLegendDone: "✕ — alle Schritte erledigt",
+          calLegendProgress: "• — Kreuze oder Bericht vorhanden",
+          weekLabel: "Woche:",
+          defaultWeekPrefix: "Woche",
+          stepsDoneLabel: "Erledigte Schritte:",
+          reportsLabel: "Berichte:",
+          focusLabel: "Wochenfokus:",
+          saved: "Gespeichert",
+          saving: "Speichert...",
+          savedAt: (t) => `Gespeichert um ${t}`,
+          sessionOnly: "Sitzungsspeicher (JSON exportieren)",
+          intentionSummary: "Mein Vorsatz und Leitvers (2. Chr 7,14)",
+          keyVerse: "„…und mein Volk, über das mein Name genannt ist, sich demütigt, dass sie beten und mein Angesicht suchen und sich von ihren bösen Wegen bekehren, so will ich vom Himmel her hören und ihre Sünde vergeben und ihr Land heilen.“ — 2. Chr 7,14",
+          intentionText: "Biblische Demut ist weder Selbstverachtung noch Schwäche, sondern die nüchterne Anerkennung der Wirklichkeit: Gott ist der Herr, und ich brauche seine Gnade. In dieser Woche übe ich, mich selbst aus dem Mittelpunkt zu nehmen, ehrlich vor Gott zu treten, seinem Wort zu gehorchen und Menschen im Vertrauen zu dienen.",
+          menuEditWeek: "Woche umbenennen / Datum",
+          menuExportMd: "Wochenbericht laden (.txt)",
+          menuExportJson: "Sicherung speichern (.json)",
+          menuImportJson: "Sicherung laden (.json)",
+          menuPrint: "Seite drucken",
+          menuDeleteWeek: "Aktuelle Woche löschen",
+          tabSummary: "Rückblick",
+          allDoneTooltip: "Alle Schritte mit einem Kreuz abgehakt",
+          dayPrefix: "Tag",
+          stanceLabel: "Meine Haltung:",
+          stepsHeading: "Meine praktischen Schritte",
+          markedLabel: "Abgehakt:",
+          toggleAria: "Schritt mit einem Kreuz markieren",
+          removeStepTitle: "Eigenen Schritt entfernen",
+          customStepPlaceholder: "Einen eigenen persönlichen Schritt hinzufügen...",
+          addBtn: "+ Hinzufügen",
+          rhythmHeading: "Täglicher Rhythmus:",
+          prayerHeading: "Mein Tagesgebet",
+          eveningReportHeading: "Abendbericht & Herzensprüfung",
+          eveningReportPlaceholder: "Ich schreibe ehrlich in der Ich-Form: Was ist gelungen, wo habe ich Stolz bemerkt, wofür danke ich Gott heute...",
+          toSummaryBtn: "Zum Wochenrückblick →",
+          summaryHeading: (name) => `Rückblick: ${name}`,
+          summarySub: (range, done, total, pct) => `${range} · ${done} von ${total} Schritten erledigt (${pct}%)`,
+          noReportYet: "Abendbericht noch nicht ausgefüllt",
+          weeklyReportHeading: "Mein ehrlicher Bericht vor Gott",
+          weeklyReportIntro: "Demut endet nicht am siebten Tag — ich halte die wichtigsten Einsichten dieser Woche fest.",
+          closingPrayerHeading: "Mein Abschlussgebet der Woche",
+          closingPrayerText: "„Herr, ich danke dir für diese Woche. Vergib mir dort, wo ich noch an Stolz, Eile oder Selbstrechtfertigung festgehalten habe. Bewahre in mir einen Geist der Sanftmut, des Gehorsams gegenüber deinem Wort und des dankbaren Vertrauens. Nicht ich, sondern du sollst jeden Tag im Mittelpunkt meines Lebens stehen. Amen.“",
+          backToDay7Btn: "← Zurück zu Tag 7",
+          startNextWeekBtn: "+ Nächste Woche starten",
+          footerText: "„Gott widersteht den Hochmütigen, aber den Demütigen gibt er Gnade“ (Jak 4,6) · Funktioniert vollständig offline in jedem Browser",
+          modalCreateTitle: "Neue Woche hinzufügen",
+          modalEditTitle: "Aktuelle Woche bearbeiten",
+          modalCreateSubmit: "Woche erstellen",
+          modalEditSubmit: "Änderungen speichern",
+          modalCancel: "Abbrechen",
+          modalNameLabel: "Name der Woche",
+          modalNamePlaceholder: "z. B. Woche 2",
+          modalStartLabel: "Startdatum (Wochentage werden automatisch berechnet)",
+          modalFocusLabel: "Persönlicher Fokus oder Gewohnheit für diese Woche (optional)",
+          modalFocusPlaceholder: "z. B. vor jeder Aufgabe kurz danken",
+          carryoverHint: "Aus Punkt 4 des letzten Wochenrückblicks übernommen — frei anpassbar.",
+          toastStepAdded: "Schritt hinzugefügt",
+          toastTxtSaved: "Wochenbericht gespeichert (.txt)",
+          toastJsonSaved: "Sicherung gespeichert (.json)",
+          toastImportOk: (n) => `Geladene Wochen: ${n}`,
+          toastImportErr: "Sicherungsdatei konnte nicht gelesen werden",
+          toastCannotDeleteOnly: "Die einzige Woche kann nicht gelöscht werden",
+          confirmDelete: (name) => `„${name}“ mit allen Kreuzen und Berichten wirklich löschen?`,
+          toastWeekDeleted: "Woche gelöscht",
+          toastWeekCreated: (name) => `„${name}“ erstellt`,
+          toastWeekUpdated: "Änderungen gespeichert",
+          months: ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+          monthsFull: ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+          weekdaysShort: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+          weekdaysFull: ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"],
+          formatDayDate: (d, m) => `${d}. ${m}`,
+          exportTitle: (name) => `MEIN WOCHENPLAN DER DEMUT VOR GOTT — ${name.toUpperCase()}`,
+          exportDates: "Zeitraum:",
+          exportProgress: "Fortschritt:",
+          exportFocus: "Wochenfokus:",
+          exportVerse: "Bibelvers:",
+          exportEvening: "Abendbericht:",
+          exportSummaryHeader: "=== WOCHENRÜCKBLICK ===",
+          exportEmpty: "(nicht ausgefüllt)",
+          rhythm: [
+            { key: "morning", label: "Morgen: Tag Gott übergeben" },
+            { key: "pause", label: "Tag: Pause vor der Reaktion" },
+            { key: "evening", label: "Abend: Herz geprüft" }
+          ],
+          weeklyPrompts: [
+            { key: "gratitude", label: "1. Wofür danke ich Gott am Ende dieser Woche besonders?", placeholder: "Konkrete Gebetserhörungen, Hilfe, innerer Frieden und Gaben Gottes..." },
+            { key: "hardest", label: "2. Welcher der sieben Schritte fiel mir am schwersten, und was zeigte das über mein Herz?", placeholder: "Ehrlich benennen, wo Stolz, Ungeduld oder Selbstrechtfertigung sichtbar wurden..." },
+            { key: "fruit", label: "3. Wo habe ich konkrete Frucht der Demut erlebt?", placeholder: "Versöhnung, ein zurückgehaltenes Wort, Gehorsam, Loslassen von Sorgen..." },
+            { key: "habit", label: "4. Welche eine Gewohnheit der Demut nehme ich fest in die nächste Woche mit?", placeholder: "Dieser Eintrag wird beim Erstellen der nächsten Woche automatisch als Fokus vorgeschlagen..." },
+            { key: "notes", label: "5. Freie Notizen und Gebetsanliegen der Woche", placeholder: "Gedanken, Bibelstellen oder Menschen, für die ich bete..." }
+          ],
+          days: [
+            {
+              id: "d1", dayNum: 1, badge: "Gebet",
+              title: "Aufrichtiges Gebet und bewusste Abhängigkeit",
+              verse: "„Gott widersteht den Hochmütigen, aber den Demütigen gibt er Gnade… Demütigt euch vor dem Herrn, so wird er euch erhöhen.“",
+              ref: "Jak 4,6.10",
+              stance: "Heute lege ich die Illusion ab, mein Leben aus eigener Kraft im Griff zu haben. Mein Gebet ist keine Wunschliste an Gott, sondern das ehrliche Eingeständnis: Ich brauche ihn mehr als den Erfolg meiner eigenen Pläne.",
+              steps: [
+                "Am Morgen, bevor ich zum Handy greife und in Aufgaben eintauche, nehme ich mir 10 Minuten stilles Gebet: zuerst danke ich Gott, dann bitte ich ihn, meinen Tag zu leiten.",
+                "Vor drei wichtigen Aufgaben oder Gesprächen halte ich kurz inne und frage im Herzen: „Herr, was möchtest du in dieser Situation von mir?“",
+                "Statt alles allein erzwingen zu wollen, übergebe ich Gott ganz bewusst eine konkrete Sache, die mir heute Druck macht."
+              ],
+              prayer: "„Herr, ich bekenne, dass ich ohne dich nichts wahrhaft Gutes tun kann. Nimm meine Pläne für heute in deine Hand und führe mich.“",
+              eveningQuestion: "In welchen Momenten habe ich heute so gehandelt, als bräuchte ich Gott nicht — und wo habe ich ihm wirklich vertraut?"
+            },
+            {
+              id: "d2", dayNum: 2, badge: "Ehrlichkeit",
+              title: "Buße ohne Selbstrechtfertigung",
+              verse: "„Die Opfer, die Gott gefallen, sind ein geängsteter Geist, ein geängstetes, zerschlagenes Herz wirst du, Gott, nicht verachten.“",
+              ref: "Ps 51,19 · Lk 18,13",
+              stance: "Heute höre ich auf, mich zu verstellen, mich reflexartig zu verteidigen oder Schuld auf Umstände und andere zu schieben. Ich wähle die Ehrlichkeit des Zöllners: mich nicht zu vergleichen, sondern Gott die Wahrheit über mich zu bringen und seine Vergebung anzunehmen.",
+              steps: [
+                "Ich nehme mir 10 Minuten Stille und bitte Gott, mir eine Sünde, Gewohnheit oder ein verborgenes Motiv zu zeigen, das ich sonst rechtfertige („ich war müde“, „die anderen haben angefangen“).",
+                "Im Gebet benenne ich dieses Problem klar, ohne Abschwächung und ohne „aber“, bitte Gott um Vergebung und fasse einen konkreten Schritt zur Umkehr.",
+                "Wenn mir heute ein Fehler in Wort oder Tat unterläuft, rede ich mich nicht heraus, sondern gebe ihn ruhig und ehrlich zu."
+              ],
+              prayer: "„Gott, sei mir Sünder gnädig. Erforsche mein Herz, reinige mich von Selbsttäuschung und leite mich auf deinem Weg.“",
+              eveningQuestion: "Habe ich heute den Impuls bemerkt, mich zu rechtfertigen? Was hat Gott mich ehrlich erkennen lassen?"
+            },
+            {
+              id: "d3", dayNum: 3, badge: "Gehorsam",
+              title: "Gehorsam gegenüber Gottes Wort, auch wenn es unbequem ist",
+              verse: "„Ich sehe aber auf den Elenden und auf den, der zerbrochenen Geistes ist und der erzittert vor meinem Wort.“",
+              ref: "Jes 66,2 · Phil 2,8",
+              stance: "Meine Demut zeigt sich nicht daran, wie schön ich der Bibel gedanklich zustimme, sondern daran, ob ich bereit bin, Gott zu gehorchen, wenn sein Wort meinen Gefühlen, meiner Bequemlichkeit oder meinem Vorteil widerspricht.",
+              steps: [
+                "Ich lese aufmerksam einen Bibelabschnitt (z. B. Phil 2,1–11 oder Mt 5–7) und frage mich nicht „Was gefällt mir hier?“, sondern „Was soll ich heute tun?“.",
+                "Ich treffe heute eine konkrete, unbequeme Entscheidung aus Gehorsam (ein scharfes Wort zurückhalten, ein aufgeschobenes Versprechen einlösen, im Kleinen ehrlich bleiben).",
+                "Wenn meine Gefühle in die entgegengesetzte Richtung ziehen, stelle ich die Autorität von Gottes Wort bewusst über meinen momentanen Impuls."
+              ],
+              prayer: "„Herr Jesus, du hast dich im Gehorsam vor dem Vater erniedrigt. Schenke mir ein Herz, das dein Wort hört und tut, auch wenn es mir schwerfällt.“",
+              eveningQuestion: "Worin habe ich mich heute dem Wort Gottes gegen meine Bequemlichkeit untergeordnet — und wo hielt ich noch an meinem eigenen Willen fest?"
+            },
+            {
+              id: "d4", dayNum: 4, badge: "Vertrauen",
+              title: "Verzicht auf Murren und Vertrauen auf Gottes Zeit",
+              verse: "„So demütigt euch nun unter die gewaltige Hand Gottes, damit er euch erhöhe zu seiner Zeit. Alle eure Sorge werft auf ihn; denn er sorgt für euch.“",
+              ref: "1. Petr 5,6–7",
+              stance: "Murren und ängstliches Kontrollieren sind der Versuch, Gott vorzuschreiben, wie und wann mein Leben zu verlaufen hat. Heute übe ich, Umstände ohne Bitterkeit anzunehmen und treu zu bleiben in dem, was in meiner Verantwortung liegt.",
+              steps: [
+                "Ich erkläre heute einen „Tag ohne Klagen“: Jedes Mal, wenn ich über Wetter, Verzögerungen, Müdigkeit oder geplatzte Pläne murren will, halte ich inne und mache daraus ein kurzes Gebet.",
+                "Ich schreibe 2–3 Sorgen auf, die ich nicht kontrollieren kann, und lege sie im Gebet bewusst in Gottes Hände.",
+                "Statt ungeduldig auf eine offene Frage zu starren, konzentriere ich mich darauf, meine heutigen Aufgaben ruhig und sorgfältig zu erfüllen."
+              ],
+              prayer: "„Vater, ich vertraue deiner Zeit und deiner Fürsorge. Ich lege die Last der Kontrolle ab und tue ruhig das, was du mir heute anvertraut hast.“",
+              eveningQuestion: "Wo konnte ich heute Sorge loslassen und dem Murren widerstehen? Welche Last versuche ich immer noch selbst festzuhalten?"
+            },
+            {
+              id: "d5", dayNum: 5, badge: "Dienst",
+              title: "Demut im Umgang mit Menschen",
+              verse: "„Tut nichts aus Eigennutz oder um eitler Ehre willen, sondern in Demut achte einer den andern höher als sich selbst.“",
+              ref: "Phil 2,3 · Mi 6,8",
+              stance: "Meine Demut vor Gott wird immer daran geprüft, wie ich mit den Menschen neben mir umgehe. Heute wähle ich zu dienen statt mich zu profilieren, zuzuhören statt zu unterbrechen und zu vergeben statt Groll zu sammeln.",
+              steps: [
+                "Ich tue mindestens einen guten, unauffälligen Dienst für einen Angehörigen, Kollegen oder Bekannten — ohne Lob zu erwarten oder davon zu erzählen.",
+                "Wenn ich heute einen Hinweis oder Kritik erhalte, reagiere ich nicht sofort gereizt oder abwehrend, sondern höre ruhig zu und prüfe, was Wahres daran ist.",
+                "Ich denke an einen Menschen, dem gegenüber ich schuldig bin oder gegen den ich Groll hege: wenn nötig bitte ich um Vergebung; wenn ich verletzt bin, bete ich für ihn und lasse Bitterkeit los."
+              ],
+              prayer: "„Herr, lehre mich, Menschen ohne Stolz und Rivalität zu lieben. Hilf mir, so großzügig zu vergeben, wie du mir vergeben hast.“",
+              eveningQuestion: "Habe ich heute versucht, Recht zu behalten und mich wichtig zu machen, oder konnte ich jemandem mit echter Achtung dienen?"
+            },
+            {
+              id: "d6", dayNum: 6, badge: "Dankbarkeit",
+              title: "Dankbarkeit statt Anspruchsdenken",
+              verse: "„Was hast du aber, das du nicht empfangen hast? Wenn du es aber empfangen hast, was rühmst du dich dann, als hättest du es nicht empfangen?“",
+              ref: "1. Kor 4,7",
+              stance: "Stolz flüstert mir ein, ich hätte alles Gute „verdient“ und man schulde mir etwas. Demut erkennt, dass Leben, Atem, Fähigkeiten, liebe Menschen und jeder einzelne Tag unverdiente Geschenke Gottes sind.",
+              steps: [
+                "Ich notiere mindestens 10 konkrete Dinge, für die ich Gott gerade jetzt danke — von großen Segnungen bis zu den einfachsten Alltäglichkeiten.",
+                "Ich bemerke und unterbreche Vergleichsgedanken („warum haben andere es leichter?“), indem ich bewusst für meinen eigenen Weg danke und mich über das Gute bei anderen freue.",
+                "Ich danke heute mindestens zwei Menschen persönlich für ihre Mühe, Unterstützung oder Nähe — ohne Eile und nicht nur nebenbei."
+              ],
+              prayer: "„Ich danke dir, Herr, für alles, was ich habe. Heile mein Herz von Neid und Ansprüchen und erfülle es mit dankbarer Freude.“",
+              eveningQuestion: "Wie hat sich mein Herz verändert, als ich meinen Blick von dem, was mir fehlt, auf Gottes Gaben gerichtet habe?"
+            },
+            {
+              id: "d7", dayNum: 7, badge: "Fasten & Stille",
+              title: "Fasten, Stille und das Angesicht Gottes suchen",
+              verse: "„Ich aber demütigte meine Seele mit Fasten und betete von Herzen stets wieder.“",
+              ref: "Ps 35,13 · Esra 8,21 · 2. Chr 7,14",
+              stance: "Freiwilliger Verzicht erinnert mich daran, dass der Mensch nicht vom Brot allein lebt, und hilft mir, äußeren Lärm abzustellen, um mich ganz auf Gott selbst auszurichten.",
+              steps: [
+                "Ich wähle eine passende Form des Fastens (z. B. ein bis zwei Mahlzeiten auslassen — mit Rücksicht auf meine Gesundheit — oder einen ganzen Tag auf soziale Medien, Nachrichten und Unterhaltung verzichten).",
+                "Die frei gewordene Zeit nutze ich nicht für Hektik, sondern für Anbetung, Bibellesen und ruhiges Gebet — nicht nur für mich, sondern auch für meine Nächsten und die Gemeinde.",
+                "Am Abend ziehe ich auf dem Reiter „Rückblick“ ein ehrliches Fazit dieser Woche vor Gott."
+              ],
+              prayer: "„Herr, du bist meine wahre Quelle und meine Freude. Lass mein Herz in der Stille dieses Tages in Liebe und Treue zu dir erneuert werden.“",
+              eveningQuestion: "Was wurde mir über Gott und über mich selbst klar, als ich langsamer wurde und den gewohnten Lärm abstellte?"
+            }
+          ]
+        }
+      };
+
+      function getLang() { return state && state.lang === "de" ? "de" : "ru"; }
+      function t() { return I18N[getLang()]; }
+
+      function toISODate(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      }
+      function parseISODate(iso) {
+        const [y, m, d] = iso.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+      function addDays(iso, days) {
+        const dt = parseISODate(iso);
+        dt.setDate(dt.getDate() + days);
+        return toISODate(dt);
+      }
+      function diffDays(a, b) {
+        return Math.round((parseISODate(b) - parseISODate(a)) / 86400000);
+      }
+      function getMondayIndex(iso) {
+        const j = parseISODate(iso).getDay();
+        return j === 0 ? 6 : j - 1;
+      }
+      function getMondayOfDate(iso) { return addDays(iso, -getMondayIndex(iso)); }
+      function getTodayISO() { return toISODate(new Date()); }
+      function getWeekdayInfo(iso, fallbackIdx = 0) {
+        const tr = t();
+        const idx = iso ? getMondayIndex(iso) : fallbackIdx;
+        return { idx, short: tr.weekdaysShort[idx], full: tr.weekdaysFull[idx] };
+      }
+      function formatLocalDate(iso) {
+        if (!iso) return "";
+        const [, m, d] = iso.split("-").map(Number);
+        const tr = t();
+        return tr.formatDayDate(d, tr.months[m - 1]);
+      }
+      function formatWeekRange(startIso) {
+        if (!startIso) return "";
+        const endIso = addDays(startIso, 6);
+        const [sy] = startIso.split("-").map(Number);
+        const [ey] = endIso.split("-").map(Number);
+        return sy === ey
+          ? `${formatLocalDate(startIso)} – ${formatLocalDate(endIso)} ${ey}`
+          : `${formatLocalDate(startIso)} ${sy} – ${formatLocalDate(endIso)} ${ey}`;
+      }
+      function getISOWeekNumber(iso) {
+        const d = parseISODate(iso);
+        const utc = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+        const dayNum = utc.getUTCDay() || 7;
+        utc.setUTCDate(utc.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(utc.getUTCFullYear(), 0, 1));
+        return Math.ceil((((utc - yearStart) / 86400000) + 1) / 7);
+      }
+
+      function createWeekObject({ name, startDate, focus = "", autoCreated = false }) {
+        const days = {};
+        I18N.ru.days.forEach((d) => {
+          days[d.id] = {
+            steps: d.steps.map((_, idx) => ({ id: `${d.id}_s${idx + 1}`, templateIdx: idx, done: false, custom: false })),
+            rhythm: { morning: false, pause: false, evening: false },
+            report: ""
+          };
+        });
+        return {
+          id: "w_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          name, startDate, focus, autoCreated, days,
+          weeklyReport: { gratitude: "", hardest: "", fruit: "", habit: "", notes: "" }
+        };
+      }
+
+      function isWeekUntouchedAuto(w) {
+        if (!w || !w.autoCreated) return false;
+        if (w.focus && w.focus.trim()) return false;
+        if (Object.values(w.weeklyReport || {}).some((v) => v && v.trim())) return false;
+        for (const d of I18N.ru.days) {
+          const dd = w.days[d.id];
+          if (!dd) continue;
+          if (dd.report && dd.report.trim()) return false;
+          if (dd.steps.some((s) => s.done || s.custom)) return false;
+          if (dd.rhythm && (dd.rhythm.morning || dd.rhythm.pause || dd.rhythm.evening)) return false;
+        }
+        return true;
+      }
+      function pruneUnusedAutoWeeks(keepId) {
+        state.weeks = state.weeks.filter((w) => w.id === keepId || !isWeekUntouchedAuto(w));
+      }
+      function sortWeeksChronologically() {
+        state.weeks.sort((a, b) => (a.startDate || "").localeCompare(b.startDate || ""));
+      }
+      function markActiveWeekPermanent() {
+        const w = getActiveWeek();
+        if (w && w.autoCreated) w.autoCreated = false;
+      }
+      function migrateState(parsed) {
+        if (!parsed.lang || (parsed.lang !== "ru" && parsed.lang !== "de")) parsed.lang = "ru";
+        parsed.weeks.forEach((week) => {
+          I18N.ru.days.forEach((d) => {
+            const dd = week.days && week.days[d.id];
+            if (!dd || !Array.isArray(dd.steps)) return;
+            dd.steps.forEach((step, idx) => {
+              if (!step.custom && typeof step.templateIdx !== "number") {
+                const m = String(step.id || "").match(/_s(\d+)$/);
+                step.templateIdx = m ? Number(m[1]) - 1 : idx;
+              }
+            });
+          });
+        });
+        return parsed;
+      }
+      function getStepText(dayId, step) {
+        if (step.custom) return step.text || "";
+        const dm = t().days.find((d) => d.id === dayId);
+        return dm && typeof step.templateIdx === "number" && dm.steps[step.templateIdx] ? dm.steps[step.templateIdx] : (step.text || "");
+      }
+
+      let lastSaveTime = null;
+      let saveTimer = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.weeks) && parsed.weeks.length > 0) return migrateState(parsed);
+          }
+        } catch (e) {}
+        const today = getTodayISO();
+        const monday = getMondayOfDate(today);
+        const firstWeek = createWeekObject({ name: `AUTO_KW_${getISOWeekNumber(monday)}`, startDate: monday, autoCreated: false });
+        return { lang: "ru", theme: "", activeWeekId: firstWeek.id, activeTab: I18N.ru.days[getMondayIndex(today)].id, weeks: [firstWeek] };
+      }
+
+      let state = loadState();
+      let modalMode = "create";
+      let calendarOpen = false;
+      let calendarViewYear = null;
+      let calendarViewMonth = null;
+
+      function applyTheme() {
+        if (state.theme === "dark" || state.theme === "light") {
+          document.documentElement.setAttribute("data-theme", state.theme);
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+      }
+      applyTheme();
+
+      function getActiveWeek() { return state.weeks.find((w) => w.id === state.activeWeekId) || state.weeks[0]; }
+      function getActiveDateISO() {
+        const w = getActiveWeek();
+        if (!w || !w.startDate) return getTodayISO();
+        if (state.activeTab === "summary") return addDays(w.startDate, 6);
+        const idx = I18N.ru.days.findIndex((d) => d.id === state.activeTab);
+        return addDays(w.startDate, idx >= 0 ? idx : 0);
+      }
+      function syncCalendarMonthToActiveDate() {
+        const d = parseISODate(getActiveDateISO());
+        calendarViewYear = d.getFullYear();
+        calendarViewMonth = d.getMonth();
+      }
+      syncCalendarMonthToActiveDate();
+
+      function jumpToDate(iso) {
+        if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return;
+        let targetWeek = state.weeks.find((w) => {
+          if (!w.startDate) return false;
+          const delta = diffDays(w.startDate, iso);
+          return delta >= 0 && delta <= 6;
+        });
+        let dayIdx = 0;
+        if (targetWeek) {
+          dayIdx = diffDays(targetWeek.startDate, iso);
+        } else {
+          const monday = getMondayOfDate(iso);
+          targetWeek = createWeekObject({ name: `AUTO_KW_${getISOWeekNumber(monday)}`, startDate: monday, autoCreated: true });
+          state.weeks.push(targetWeek);
+          sortWeeksChronologically();
+          dayIdx = diffDays(monday, iso);
+        }
+        state.activeWeekId = targetWeek.id;
+        state.activeTab = I18N.ru.days[Math.max(0, Math.min(6, dayIdx))].id;
+        pruneUnusedAutoWeeks(targetWeek.id);
+        syncCalendarMonthToActiveDate();
+        saveState(true);
+        render();
+      }
+
+      function updateSaveIndicator(mode) {
+        const el = document.getElementById("save-indicator");
+        const tr = t();
+        if (mode === "saving") el.textContent = tr.saving;
+        else if (mode === "session") el.textContent = tr.sessionOnly;
+        else if (lastSaveTime) el.textContent = tr.savedAt(lastSaveTime);
+        else el.textContent = tr.saved;
+      }
+
+      function saveState(instant = false) {
+        const persist = () => {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            const n = new Date();
+            lastSaveTime = `${String(n.getHours()).padStart(2, "0")}:${String(n.getMinutes()).padStart(2, "0")}`;
+            updateSaveIndicator("saved");
+          } catch (e) { updateSaveIndicator("session"); }
+        };
+        if (instant) { clearTimeout(saveTimer); persist(); }
+        else { updateSaveIndicator("saving"); clearTimeout(saveTimer); saveTimer = setTimeout(persist, 260); }
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.add("hidden"), 2400);
+      }
+
+      function formatWeekDisplayName(w) {
+        const raw = String(w.name || "").trim();
+        const auto = raw.match(/^AUTO_KW_(\d+)$/);
+        if (auto) return `${t().defaultWeekPrefix} ${auto[1]} (${formatLocalDate(w.startDate)} – ${formatLocalDate(addDays(w.startDate, 6))})`;
+        const m = raw.match(/^(?:Неделя|Woche)\s+(\d+)$/i);
+        return m ? `${t().defaultWeekPrefix} ${m[1]}` : raw;
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function crossSvg() {
+        return `<svg class="cross-svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3.5 3.5L12.5 12.5" /><path d="M12.5 3.5L3.5 12.5" /></svg>`;
+      }
+
+      function computeWeekStats(w) {
+        let totalSteps = 0, doneSteps = 0, writtenReports = 0;
+        t().days.forEach((d) => {
+          const dd = w.days[d.id];
+          if (!dd) return;
+          totalSteps += dd.steps.length;
+          doneSteps += dd.steps.filter((s) => s.done).length;
+          if (dd.report && dd.report.trim()) writtenReports += 1;
+        });
+        return { totalSteps, doneSteps, writtenReports, pct: totalSteps ? Math.round((doneSteps / totalSteps) * 100) : 0 };
+      }
+
+      function buildDateStatusMap() {
+        const map = {};
+        state.weeks.forEach((w) => {
+          if (!w.startDate) return;
+          I18N.ru.days.forEach((d, idx) => {
+            const iso = addDays(w.startDate, idx);
+            const dd = w.days[d.id];
+            if (!dd) return;
+            const done = dd.steps.filter((s) => s.done).length;
+            const allDone = dd.steps.length > 0 && done === dd.steps.length;
+            const hasActivity = done > 0 || (dd.report && dd.report.trim()) || (dd.rhythm && (dd.rhythm.morning || dd.rhythm.pause || dd.rhythm.evening));
+            if (allDone || hasActivity) map[iso] = { allDone: (map[iso] && map[iso].allDone) || allDone, hasActivity: true };
+          });
+        });
+        return map;
+      }
+
+      function renderMonthlyCalendar() {
+        const panel = document.getElementById("calendar-panel");
+        const btn = document.getElementById("btn-toggle-calendar");
+        panel.classList.toggle("hidden", !calendarOpen);
+        btn.setAttribute("aria-expanded", String(calendarOpen));
+        if (!calendarOpen) return;
+
+        const tr = t();
+        document.getElementById("cal-month-title").textContent = `${tr.monthsFull[calendarViewMonth]} ${calendarViewYear}`;
+        document.getElementById("cal-weekdays").innerHTML = tr.weekdaysShort.map((wd) => `<div class="cal-wd">${wd}</div>`).join("");
+
+        const firstDay = new Date(calendarViewYear, calendarViewMonth, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7;
+        const daysInMonth = new Date(calendarViewYear, calendarViewMonth + 1, 0).getDate();
+        const todayIso = getTodayISO();
+        const activeIso = getActiveDateISO();
+        const statusMap = buildDateStatusMap();
+
+        let cells = "";
+        for (let i = 0; i < startOffset; i++) cells += `<div></div>`;
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = `${calendarViewYear}-${String(calendarViewMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          const cls = iso === activeIso ? "selected" : iso === todayIso ? "today" : "";
+          const st = statusMap[iso];
+          cells += `<button type="button" data-cal-date="${iso}" class="cal-cell ${cls}"><span class="tabular">${day}</span><span class="cal-mark">${st && st.allDone ? "✕" : st && st.hasActivity ? "•" : ""}</span></button>`;
+        }
+        document.getElementById("cal-days-grid").innerHTML = cells;
+        document.getElementById("cal-legend").innerHTML = `<span>${tr.calLegendDone}</span><span>${tr.calLegendProgress}</span>`;
+      }
+
+      function updateStaticChrome() {
+        const lang = getLang();
+        const tr = t();
+        document.documentElement.lang = lang;
+        document.title = tr.docTitle;
+        document.getElementById("ui-kicker").textContent = tr.kicker;
+        document.getElementById("ui-main-title").textContent = tr.mainTitle;
+        document.getElementById("ui-new-week-label").textContent = tr.newWeekBtn;
+        document.getElementById("btn-theme").title = tr.themeTitle;
+        document.getElementById("ui-jump-date-label").textContent = tr.jumpDateLabel;
+        document.getElementById("btn-today").textContent = tr.todayBtn;
+        document.getElementById("ui-calendar-btn-label").textContent = tr.calendarBtn;
+        document.getElementById("btn-prev-week").title = tr.prevWeekTitle;
+        document.getElementById("btn-next-week").title = tr.nextWeekTitle;
+        document.getElementById("ui-week-label").textContent = tr.weekLabel;
+        document.getElementById("ui-steps-done-label").textContent = tr.stepsDoneLabel;
+        document.getElementById("ui-reports-label").textContent = tr.reportsLabel;
+        document.getElementById("ui-focus-label").textContent = tr.focusLabel;
+        document.getElementById("ui-intention-summary").textContent = tr.intentionSummary;
+        document.getElementById("ui-key-verse").textContent = tr.keyVerse;
+        document.getElementById("ui-intention-text").textContent = tr.intentionText;
+        document.getElementById("ui-footer").textContent = tr.footerText;
+
+        document.getElementById("menu-edit-week").textContent = tr.menuEditWeek;
+        document.getElementById("menu-export-md").textContent = tr.menuExportMd;
+        document.getElementById("menu-export-json").textContent = tr.menuExportJson;
+        document.getElementById("menu-import-json").textContent = tr.menuImportJson;
+        document.getElementById("menu-print").textContent = tr.menuPrint;
+        document.getElementById("menu-delete-week").textContent = tr.menuDeleteWeek;
+
+        document.getElementById("ui-modal-name-label").textContent = tr.modalNameLabel;
+        document.getElementById("input-week-name").placeholder = tr.modalNamePlaceholder;
+        document.getElementById("ui-modal-start-label").textContent = tr.modalStartLabel;
+        document.getElementById("ui-modal-focus-label").textContent = tr.modalFocusLabel;
+        document.getElementById("input-week-focus").placeholder = tr.modalFocusPlaceholder;
+        document.getElementById("carryover-hint").textContent = tr.carryoverHint;
+        document.getElementById("modal-cancel").textContent = tr.modalCancel;
+
+        ["ru", "de"].forEach((code) => {
+          const b = document.getElementById(`lang-${code}`);
+          b.classList.toggle("active", lang === code);
+          b.setAttribute("aria-pressed", String(lang === code));
+        });
+        updateSaveIndicator();
+      }
+
+      function updateHeaderAndStats() {
+        const w = getActiveWeek();
+        document.getElementById("universal-date-input").value = getActiveDateISO();
+        document.getElementById("week-select").innerHTML = state.weeks
+          .map((wk) => `<option value="${escapeHtml(wk.id)}" ${wk.id === w.id ? "selected" : ""}>${escapeHtml(formatWeekDisplayName(wk))}</option>`).join("");
+        document.getElementById("week-dates-label").textContent = formatWeekRange(w.startDate);
+        const st = computeWeekStats(w);
+        document.getElementById("stat-steps").textContent = `${st.doneSteps} / ${st.totalSteps}`;
+        document.getElementById("stat-reports").textContent = `${st.writtenReports} / 7`;
+        document.getElementById("stat-percent").textContent = `${st.pct}%`;
+        document.getElementById("progress-bar").style.width = `${st.pct}%`;
+
+        const banner = document.getElementById("carryover-banner");
+        if (w.focus && w.focus.trim()) {
+          document.getElementById("carryover-text").textContent = w.focus.trim();
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+      }
+
+      function renderDayTabs() {
+        const tr = t();
+        const w = getActiveWeek();
+        const dayBtns = tr.days.map((d, idx) => {
+          const dd = w.days[d.id];
+          const done = dd.steps.filter((s) => s.done).length;
+          const allDone = dd.steps.length > 0 && done === dd.steps.length;
+          const hasRep = dd.report.trim().length > 0;
+          const iso = w.startDate ? addDays(w.startDate, idx) : "";
+          const wd = getWeekdayInfo(iso, idx);
+          return `<button type="button" data-tab="${d.id}" class="tab-btn ${state.activeTab === d.id ? "active" : ""}">
+            <strong>${wd.short}</strong>
+            <span class="sub">${iso ? formatLocalDate(iso) : ""}</span>
+            ${allDone ? `<strong title="${escapeHtml(tr.allDoneTooltip)}">✕</strong>` : (done > 0 || hasRep) ? `<span class="sub tabular">${done}/${dd.steps.length}</span>` : ""}
+          </button>`;
+        }).join("");
+
+        const filled = tr.weeklyPrompts.filter((p) => w.weeklyReport[p.key] && w.weeklyReport[p.key].trim()).length;
+        const sumBtn = `<button type="button" data-tab="summary" class="tab-btn ${state.activeTab === "summary" ? "active" : ""}"><strong>${tr.tabSummary}</strong>${filled ? `<span class="sub tabular">(${filled})</span>` : ""}</button>`;
+        document.getElementById("day-tabs").innerHTML = dayBtns + sumBtn;
+      }
+
+      function renderDayWorkspace(dayMeta) {
+        const tr = t();
+        const w = getActiveWeek();
+        const dd = w.days[dayMeta.id];
+        const idx = tr.days.findIndex((d) => d.id === dayMeta.id);
+        const iso = w.startDate ? addDays(w.startDate, idx) : "";
+        const wd = getWeekdayInfo(iso, idx);
+        const done = dd.steps.filter((s) => s.done).length;
+
+        const stepsHtml = dd.steps.map((s) => `
+          <li class="step-item ${s.done ? "done" : ""}">
+            <button type="button" data-toggle-step="${escapeHtml(s.id)}" role="checkbox" aria-checked="${s.done}" aria-label="${escapeHtml(tr.toggleAria)}" class="cross-box ${s.done ? "checked" : ""}">${crossSvg()}</button>
+            <div data-toggle-step="${escapeHtml(s.id)}" class="step-text">${escapeHtml(getStepText(dayMeta.id, s))}</div>
+            ${s.custom ? `<button type="button" data-remove-step="${escapeHtml(s.id)}" title="${escapeHtml(tr.removeStepTitle)}" class="remove-step no-print">✕</button>` : ""}
+          </li>`).join("");
+
+        const rhythmHtml = tr.rhythm.map((r) => {
+          const c = !!dd.rhythm[r.key];
+          return `<button type="button" data-rhythm="${r.key}" aria-pressed="${c}" class="rhythm-btn ${c ? "checked" : ""}">
+            <span class="rhythm-box">${crossSvg()}</span>
+            <span class="rhythm-label">${r.label}</span>
+          </button>`;
+        }).join("");
+
+        const prevTab = idx > 0 ? tr.days[idx - 1] : null;
+        const nextTab = idx < tr.days.length - 1 ? tr.days[idx + 1] : null;
+        const prevWd = prevTab && w.startDate ? getWeekdayInfo(addDays(w.startDate, idx - 1), idx - 1) : null;
+        const nextWd = nextTab && w.startDate ? getWeekdayInfo(addDays(w.startDate, idx + 1), idx + 1) : null;
+
+        return `<article class="stack-14">
+          <section class="card stack-14">
+            <div class="row-between">
+              <span class="text-xs muted" style="font-weight:600;">${tr.dayPrefix} ${dayMeta.dayNum} · ${wd.full}${iso ? `, ${formatLocalDate(iso)}` : ""}</span>
+              <span class="badge">${dayMeta.badge}</span>
+            </div>
+            <h2 class="serif day-heading">${dayMeta.title}</h2>
+            <blockquote class="serif verse-block">${dayMeta.verse}<span class="verse-ref">${dayMeta.ref}</span></blockquote>
+            <div><strong>${tr.stanceLabel}</strong> ${dayMeta.stance}</div>
+          </section>
+
+          <section class="card stack-14">
+            <div class="row-between">
+              <h3 style="margin:0; font-size:15px;">${tr.stepsHeading}</h3>
+              <span class="text-xs muted tabular nowrap">${tr.markedLabel} <strong style="color:var(--foreground);">${done} / ${dd.steps.length}</strong></span>
+            </div>
+            <ul class="steps-list">${stepsHtml}</ul>
+            <form id="add-step-form" class="add-step-form no-print">
+              <input id="input-custom-step" type="text" placeholder="${escapeHtml(tr.customStepPlaceholder)}" class="input" />
+              <button type="submit" class="btn btn-secondary nowrap">${tr.addBtn}</button>
+            </form>
+            <div class="divider-top stack-10">
+              <div class="text-xs muted" style="font-weight:600;">${tr.rhythmHeading}</div>
+              <div class="rhythm-grid">${rhythmHtml}</div>
+            </div>
+          </section>
+
+          <section class="card stack-14">
+            <div class="inner-box">
+              <div class="section-kicker">${tr.prayerHeading}</div>
+              <p class="serif" style="margin:0; font-style:italic;">${dayMeta.prayer}</p>
+            </div>
+            <div class="stack-6">
+              <label for="daily-report-textarea">
+                <div class="section-kicker">${tr.eveningReportHeading}</div>
+                <div style="font-weight:600; margin-bottom:4px;">${dayMeta.eveningQuestion}</div>
+              </label>
+              <textarea id="daily-report-textarea" rows="4" placeholder="${escapeHtml(tr.eveningReportPlaceholder)}" class="textarea">${escapeHtml(dd.report)}</textarea>
+            </div>
+          </section>
+
+          <div class="row-between no-print">
+            ${prevTab ? `<button type="button" data-tab="${prevTab.id}" class="btn">← ${tr.dayPrefix} ${prevTab.dayNum} (${prevWd ? prevWd.short : ""})</button>` : `<div></div>`}
+            ${nextTab ? `<button type="button" data-tab="${nextTab.id}" class="btn btn-primary">${tr.dayPrefix} ${nextTab.dayNum} (${nextWd ? nextWd.short : ""}) →</button>` : `<button type="button" data-tab="summary" class="btn btn-primary">${tr.toSummaryBtn}</button>`}
+          </div>
+        </article>`;
+      }
+
+      function renderSummaryWorkspace() {
+        const tr = t();
+        const w = getActiveWeek();
+        const st = computeWeekStats(w);
+
+        const rows = tr.days.map((d, idx) => {
+          const dd = w.days[d.id];
+          const done = dd.steps.filter((s) => s.done).length;
+          const allDone = dd.steps.length > 0 && done === dd.steps.length;
+          const iso = w.startDate ? addDays(w.startDate, idx) : "";
+          const wd = getWeekdayInfo(iso, idx);
+          const ex = dd.report.trim();
+          return `<div data-tab="${d.id}" class="summary-row">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0; flex:1;">
+              <span class="summary-badge ${allDone ? "done" : ""}">${allDone ? "✕" : d.dayNum}</span>
+              <div style="min-width:0;">
+                <div class="text-xs" style="font-weight:700;">${wd.short}${iso ? ` (${formatLocalDate(iso)})` : ""} · ${d.title}</div>
+                <div class="text-xs muted" style="margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:540px;">${ex ? (getLang() === "de" ? `„${escapeHtml(ex)}“` : `«${escapeHtml(ex)}»`) : tr.noReportYet}</div>
+              </div>
+            </div>
+            <span class="text-xs muted tabular" style="font-weight:600;">${done} / ${dd.steps.length}</span>
+          </div>`;
+        }).join("");
+
+        const prompts = tr.weeklyPrompts.map((p) => `
+          <div class="stack-6">
+            <label for="weekly_${p.key}" style="font-weight:600;">${p.label}</label>
+            <textarea id="weekly_${p.key}" data-weekly-key="${p.key}" rows="3" placeholder="${escapeHtml(p.placeholder)}" class="textarea">${escapeHtml(w.weeklyReport[p.key] || "")}</textarea>
+          </div>`).join("");
+
+        return `<article class="stack-14">
+          <section class="card stack-14">
+            <div>
+              <h2 class="serif day-heading">${escapeHtml(tr.summaryHeading(formatWeekDisplayName(w)))}</h2>
+              <div class="text-xs muted" style="margin-top:3px;">${escapeHtml(tr.summarySub(formatWeekRange(w.startDate), st.doneSteps, st.totalSteps, st.pct))}</div>
+            </div>
+            <div class="stack-10">${rows}</div>
+          </section>
+
+          <section class="card stack-14">
+            <div>
+              <h3 class="serif" style="margin:0; font-size:19px;">${tr.weeklyReportHeading}</h3>
+              <div class="text-xs muted" style="margin-top:3px;">${tr.weeklyReportIntro}</div>
+            </div>
+            <div class="stack-14">${prompts}</div>
+            <div class="inner-box">
+              <div class="section-kicker">${tr.closingPrayerHeading}</div>
+              <p class="serif" style="margin:0; font-style:italic;">${tr.closingPrayerText}</p>
+            </div>
+            <div class="row-between no-print">
+              <button type="button" data-tab="d7" class="btn btn-secondary">${tr.backToDay7Btn}</button>
+              <button type="button" id="btn-start-next-week" class="btn btn-primary">${tr.startNextWeekBtn}</button>
+            </div>
+          </section>
+        </article>`;
+      }
+
+      function render() {
+        updateStaticChrome();
+        updateHeaderAndStats();
+        renderMonthlyCalendar();
+        renderDayTabs();
+        const tr = t();
+        document.getElementById("workspace").innerHTML = state.activeTab === "summary"
+          ? renderSummaryWorkspace()
+          : renderDayWorkspace(tr.days.find((d) => d.id === state.activeTab) || tr.days[0]);
+      }
+
+      function openWeekModal(mode) {
+        const tr = t();
+        modalMode = mode;
+        const nameInput = document.getElementById("input-week-name");
+        const startInput = document.getElementById("input-week-start");
+        const focusInput = document.getElementById("input-week-focus");
+        const hint = document.getElementById("carryover-hint");
+
+        if (mode === "create") {
+          document.getElementById("modal-title").textContent = tr.modalCreateTitle;
+          document.getElementById("modal-submit").textContent = tr.modalCreateSubmit;
+          nameInput.value = `${tr.defaultWeekPrefix} ${state.weeks.length + 1}`;
+          const latest = state.weeks[state.weeks.length - 1];
+          startInput.value = latest && latest.startDate ? addDays(latest.startDate, 7) : getMondayOfDate(getTodayISO());
+          const prevHabit = latest && latest.weeklyReport && latest.weeklyReport.habit ? latest.weeklyReport.habit.trim() : "";
+          focusInput.value = prevHabit;
+          hint.classList.toggle("hidden", !prevHabit);
+        } else {
+          const w = getActiveWeek();
+          document.getElementById("modal-title").textContent = tr.modalEditTitle;
+          document.getElementById("modal-submit").textContent = tr.modalEditSubmit;
+          nameInput.value = formatWeekDisplayName(w);
+          startInput.value = w.startDate || getMondayOfDate(getTodayISO());
+          focusInput.value = w.focus || "";
+          hint.classList.add("hidden");
+        }
+        document.getElementById("week-modal").classList.remove("hidden");
+        setTimeout(() => nameInput.focus(), 30);
+      }
+
+      function closeWeekModal() { document.getElementById("week-modal").classList.add("hidden"); }
+
+      function downloadFile(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function exportWeekAsText() {
+        const tr = t();
+        const w = getActiveWeek();
+        const st = computeWeekStats(w);
+        const lines = [
+          tr.exportTitle(formatWeekDisplayName(w)),
+          `${tr.exportDates} ${formatWeekRange(w.startDate)}`,
+          `${tr.exportProgress} ${st.doneSteps} / ${st.totalSteps} (${st.pct}%)`
+        ];
+        if (w.focus) lines.push(`${tr.exportFocus} ${w.focus}`);
+        lines.push("");
+        tr.days.forEach((d, idx) => {
+          const dd = w.days[d.id];
+          const iso = w.startDate ? addDays(w.startDate, idx) : "";
+          const wd = getWeekdayInfo(iso, idx);
+          lines.push(`=== ${tr.dayPrefix} ${d.dayNum} (${wd.full}, ${formatLocalDate(iso)}): ${d.title} ===`);
+          lines.push(`${tr.exportVerse} ${d.verse} (${d.ref})`);
+          dd.steps.forEach((s) => lines.push(`  [${s.done ? "X" : " "}] ${getStepText(d.id, s)}`));
+          if (dd.report.trim()) lines.push(`${tr.exportEvening} ${dd.report.trim()}`);
+          lines.push("");
+        });
+        lines.push(tr.exportSummaryHeader);
+        tr.weeklyPrompts.forEach((p) => {
+          lines.push(p.label);
+          lines.push((w.weeklyReport[p.key] || "").trim() || tr.exportEmpty);
+          lines.push("");
+        });
+        downloadFile(`${getLang() === "de" ? "wochenbericht" : "otchet"}_${w.startDate || "woche"}.txt`, lines.join("\n"), "text/plain;charset=utf-8");
+        showToast(tr.toastTxtSaved);
+      }
+
+      document.addEventListener("click", (e) => {
+        const menu = document.getElementById("dropdown-menu");
+        const menuBtn = document.getElementById("btn-menu");
+        if (!menu.classList.contains("hidden") && !menu.contains(e.target) && !menuBtn.contains(e.target)) {
+          menu.classList.add("hidden");
+          menuBtn.setAttribute("aria-expanded", "false");
+        }
+
+        const langBtn = e.target.closest("[data-lang]");
+        if (langBtn) {
+          const nl = langBtn.getAttribute("data-lang");
+          if (nl && nl !== state.lang) { state.lang = nl; saveState(true); render(); }
+          return;
+        }
+
+        const calCell = e.target.closest("[data-cal-date]");
+        if (calCell) { jumpToDate(calCell.getAttribute("data-cal-date")); return; }
+
+        const tabBtn = e.target.closest("[data-tab]");
+        if (tabBtn) {
+          state.activeTab = tabBtn.getAttribute("data-tab");
+          syncCalendarMonthToActiveDate();
+          saveState(true); render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        const stepEl = e.target.closest("[data-toggle-step]");
+        if (stepEl) {
+          const dd = getActiveWeek().days[state.activeTab];
+          const s = dd && dd.steps.find((x) => x.id === stepEl.getAttribute("data-toggle-step"));
+          if (s) { s.done = !s.done; markActiveWeekPermanent(); saveState(true); render(); }
+          return;
+        }
+
+        const rmBtn = e.target.closest("[data-remove-step]");
+        if (rmBtn) {
+          const dd = getActiveWeek().days[state.activeTab];
+          if (dd) { dd.steps = dd.steps.filter((x) => x.id !== rmBtn.getAttribute("data-remove-step")); saveState(true); render(); }
+          return;
+        }
+
+        const rBtn = e.target.closest("[data-rhythm]");
+        if (rBtn) {
+          const dd = getActiveWeek().days[state.activeTab];
+          const k = rBtn.getAttribute("data-rhythm");
+          if (dd) { dd.rhythm[k] = !dd.rhythm[k]; markActiveWeekPermanent(); saveState(true); render(); }
+          return;
+        }
+
+        if (e.target.closest("#btn-start-next-week")) { openWeekModal("create"); return; }
+      });
+
+      document.addEventListener("input", (e) => {
+        if (e.target.id === "daily-report-textarea") {
+          const dd = getActiveWeek().days[state.activeTab];
+          if (dd) { dd.report = e.target.value; markActiveWeekPermanent(); updateHeaderAndStats(); renderDayTabs(); renderMonthlyCalendar(); saveState(false); }
+          return;
+        }
+        const wk = e.target.getAttribute && e.target.getAttribute("data-weekly-key");
+        if (wk) { getActiveWeek().weeklyReport[wk] = e.target.value; markActiveWeekPermanent(); renderDayTabs(); saveState(false); }
+      });
+
+      document.addEventListener("submit", (e) => {
+        if (e.target.id === "add-step-form") {
+          e.preventDefault();
+          const inp = document.getElementById("input-custom-step");
+          const txt = inp.value.trim();
+          if (!txt) return;
+          const dd = getActiveWeek().days[state.activeTab];
+          if (dd) { dd.steps.push({ id: "cs_" + Date.now(), text: txt, done: false, custom: true }); markActiveWeekPermanent(); saveState(true); render(); showToast(t().toastStepAdded); }
+        }
+      });
+
+      document.getElementById("btn-theme").addEventListener("click", () => {
+        const isDarkNow = document.documentElement.getAttribute("data-theme") === "dark" ||
+          (!document.documentElement.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        state.theme = isDarkNow ? "light" : "dark";
+        applyTheme();
+        saveState(true);
+      });
+
+      document.getElementById("universal-date-input").addEventListener("change", (e) => { if (e.target.value) jumpToDate(e.target.value); });
+      document.getElementById("btn-today").addEventListener("click", () => jumpToDate(getTodayISO()));
+      document.getElementById("btn-toggle-calendar").addEventListener("click", () => { calendarOpen = !calendarOpen; if (calendarOpen) syncCalendarMonthToActiveDate(); renderMonthlyCalendar(); });
+      document.getElementById("cal-prev-month").addEventListener("click", () => { calendarViewMonth -= 1; if (calendarViewMonth < 0) { calendarViewMonth = 11; calendarViewYear -= 1; } renderMonthlyCalendar(); });
+      document.getElementById("cal-next-month").addEventListener("click", () => { calendarViewMonth += 1; if (calendarViewMonth > 11) { calendarViewMonth = 0; calendarViewYear += 1; } renderMonthlyCalendar(); });
+      document.getElementById("btn-prev-week").addEventListener("click", () => jumpToDate(addDays(getActiveDateISO(), -7)));
+      document.getElementById("btn-next-week").addEventListener("click", () => jumpToDate(addDays(getActiveDateISO(), 7)));
+
+      document.getElementById("week-select").addEventListener("change", (e) => {
+        state.activeWeekId = e.target.value;
+        pruneUnusedAutoWeeks(state.activeWeekId);
+        syncCalendarMonthToActiveDate();
+        saveState(true); render();
+      });
+
+      document.getElementById("btn-new-week").addEventListener("click", () => openWeekModal("create"));
+      document.getElementById("btn-menu").addEventListener("click", () => {
+        const m = document.getElementById("dropdown-menu");
+        const b = document.getElementById("btn-menu");
+        const open = m.classList.contains("hidden");
+        m.classList.toggle("hidden");
+        b.setAttribute("aria-expanded", String(open));
+      });
+      document.getElementById("menu-edit-week").addEventListener("click", () => { document.getElementById("dropdown-menu").classList.add("hidden"); openWeekModal("edit"); });
+      document.getElementById("menu-export-md").addEventListener("click", () => { document.getElementById("dropdown-menu").classList.add("hidden"); exportWeekAsText(); });
+      document.getElementById("menu-export-json").addEventListener("click", () => {
+        document.getElementById("dropdown-menu").classList.add("hidden");
+        downloadFile(`plan_smireniya_backup_${getTodayISO()}.json`, JSON.stringify(state, null, 2), "application/json;charset=utf-8");
+        showToast(t().toastJsonSaved);
+      });
+      document.getElementById("menu-import-json").addEventListener("click", () => { document.getElementById("dropdown-menu").classList.add("hidden"); document.getElementById("input-import-file").click(); });
+      document.getElementById("input-import-file").addEventListener("change", (e) => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const p = JSON.parse(r.result);
+            if (!p || !Array.isArray(p.weeks) || !p.weeks.length) throw new Error();
+            state = migrateState(p);
+            sortWeeksChronologically();
+            applyTheme();
+            syncCalendarMonthToActiveDate();
+            saveState(true); render();
+            showToast(t().toastImportOk(state.weeks.length));
+          } catch { showToast(t().toastImportErr); }
+          e.target.value = "";
+        };
+        r.readAsText(f);
+      });
+      document.getElementById("menu-print").addEventListener("click", () => { document.getElementById("dropdown-menu").classList.add("hidden"); window.print(); });
+      document.getElementById("menu-delete-week").addEventListener("click", () => {
+        document.getElementById("dropdown-menu").classList.add("hidden");
+        const tr = t();
+        if (state.weeks.length <= 1) { showToast(tr.toastCannotDeleteOnly); return; }
+        const w = getActiveWeek();
+        if (!confirm(tr.confirmDelete(formatWeekDisplayName(w)))) return;
+        state.weeks = state.weeks.filter((x) => x.id !== w.id);
+        state.activeWeekId = state.weeks[state.weeks.length - 1].id;
+        syncCalendarMonthToActiveDate();
+        saveState(true); render();
+        showToast(tr.toastWeekDeleted);
+      });
+
+      document.getElementById("modal-close").addEventListener("click", closeWeekModal);
+      document.getElementById("modal-cancel").addEventListener("click", closeWeekModal);
+      document.getElementById("week-modal").addEventListener("click", (e) => { if (e.target.id === "week-modal") closeWeekModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeWeekModal(); });
+
+      document.getElementById("week-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("input-week-name").value.trim();
+        const startDate = document.getElementById("input-week-start").value;
+        const focus = document.getElementById("input-week-focus").value.trim();
+        if (!name || !startDate) return;
+        if (modalMode === "create") {
+          const nw = createWeekObject({ name, startDate, focus, autoCreated: false });
+          state.weeks.push(nw);
+          sortWeeksChronologically();
+          state.activeWeekId = nw.id;
+          state.activeTab = "d1";
+          pruneUnusedAutoWeeks(nw.id);
+          syncCalendarMonthToActiveDate();
+          saveState(true); render(); closeWeekModal();
+          showToast(t().toastWeekCreated(name));
+        } else {
+          const w = getActiveWeek();
+          w.name = name; w.startDate = startDate; w.focus = focus; w.autoCreated = false;
+          sortWeeksChronologically();
+          syncCalendarMonthToActiveDate();
+          saveState(true); render(); closeWeekModal();
+          showToast(t().toastWeekUpdated);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
